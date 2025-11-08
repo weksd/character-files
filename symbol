@@ -1,0 +1,44 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class Main {
+    public static int findMaxSequenceLength(String s) {
+        if (s == null || s.isEmpty()) {
+            return 0;
+        }
+        if (s.length() == 1) {
+            return 1;
+        }
+        int maxLength = 1;
+        int currentLength = 1;
+        for (int i = 1; i < s.length(); i++) {
+            char current = s.charAt(i);
+            char previous = s.charAt(i - 1);
+
+            if (current != previous) {
+                currentLength++;
+            } else {
+                   maxLength = Math.max(maxLength, currentLength);
+                currentLength = 1;
+            }
+        }
+        maxLength = Math.max(maxLength, currentLength);
+        return maxLength;
+    }
+    public static void main(String[] args) {
+        String filePath = "input.txt";
+        String content = "";
+        try {
+            content = new String(Files.readAllBytes(Paths.get(filePath)));
+        } catch (IOException e) {
+            System.err.println("Ошибка при чтении файла: " + e.getMessage());
+            content = "";
+        }
+        int result = findMaxSequenceLength(content);
+        System.out.println("Обработанная строка (первые 50 символов): " +
+                (content.length() > 50 ? content.substring(0, 50) + "..." : content));
+        System.out.println("Общая длина строки: " + content.length());
+        System.out.println("Максимальное количество идущих подряд символов с различными соседями: " + result);
+    }
+}
